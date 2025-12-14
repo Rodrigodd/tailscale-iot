@@ -304,7 +304,7 @@ bool parse_map_response_streaming(const char *json, size_t len, MapResponseData 
   }
 
   // ========== Extract Peers Array ==========
-  const char* peers_start = find_str(json, end, "\"Peers\":[");
+  const char* peers_start = find_str(json, end, "\"PeersChanged\":[");
   if (peers_start) {
     ESP_LOGI(TAG, "Found Peers section");
 
@@ -562,7 +562,7 @@ bool parse_map_static(const char *json, size_t len, StaticMapResponse &out,
   }
 
   // ========== Extract Peers (with optional filtering) ==========
-  const char* peers_start = find_str(json, end, "\"Peers\":[");
+  const char* peers_start = find_str(json, end, "\"PeersChanged\":[");
   if (peers_start) {
     if (allowed_peers && !allowed_peers->empty()) {
       ESP_LOGI(TAG, "Found Peers section (filtering enabled, up to %d matches)", MAX_PEERS);
