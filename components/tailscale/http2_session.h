@@ -60,7 +60,7 @@ class Http2Session {
 
   // Streaming JSON parser to extract only Node field (discards 56KB DERPMap)
   JsonStreamParser json_parser_;
-  static constexpr size_t kFilteredBufferSize = 65536;  // 64KB for full MapResponse (Node + Peers + DERPMap)
+  static constexpr size_t kFilteredBufferSize = 32768;  // 32KB for full MapResponse (Node + Peers + DERPMap)
   char filtered_json_buffer_[kFilteredBufferSize];
   bool parsing_json_{false};
   bool json_complete_{false};
